@@ -30,7 +30,7 @@ def get_specific_kwargs(kwargs_dict, arg_string):
 
 @app.default
 def main(
-    base_out: Path = Path("/mnt/ceph/users/wbroderick/plenoptic_experiments/mei/run-6"),
+    base_out: Path = Path("/mnt/ceph/users/wbroderick/plenoptic_experiments/mei/run-9"),
     to_script: bool = False,
     write_to_log: bool = True,
     out_file: Path = Path("hyperparam_search.sh"),
@@ -78,10 +78,10 @@ def main(
     # long as you're using the same type of synthesis object (e.g., Metamer), you
     # shouldn't need to re-generate synthesize.py
     params = OrderedDict()
-    params["loss_function"] = ["mei_LGC_circular_max", "mei_LGC_constant_max", "mei_LGCbig_circular_max", "mei_LGCbig_constant_max", "mei_LGCbigish_circular_max", "mei_LGCbigish_constant_max", "mei_LGCsmallish_circular_max", "mei_LGCsmallish_constant_max", "mei_LGCsmall_circular_max", "mei_LGCsmall_constant_max", ]
+    params["loss_function"] = ["mei_LGC_circular_max", "mei_LGC_constant_max", "mei_LGCsmall_circular_max", "mei_LGCsmall_constant_max", ]
     params["penalty_function"] = ["just_range", ]
     params["initial_image"] = ["rand", "randn_ctr", ]
-    params["optimizer"] = ["Adam", ]
+    params["optimizer"] = ["LBFGS", ]
     params["scheduler"] = ["None", ]
     params["penalty_lambda"] = [0.1, ]
     params["max_iter"] = [100, ]
@@ -92,7 +92,11 @@ def main(
     params["device"] = device
     # everything in params needs to be a string
     params = {k: [str(v_) for v_ in v] for k, v in params.items()}
-    optimizer_kwargs = {'Adam': ['{"lr": 0.1}', '{"lr": 0.001}', '{"lr": 0.01}']}
+    optimizer_kwargs = {'LBFGS': [
+        '{"max_iter": 20, "max_eval": 20, "history_size": 30, "line_search_fn": "strong_wolfe", "lr": 0.1}',
+        '{"max_iter": 20, "max_eval": 20, "history_size": 30, "line_search_fn": "strong_wolfe", "lr": 0.5}',
+        '{"max_iter": 20, "max_eval": 20, "history_size": 30, "line_search_fn": "strong_wolfe", "lr": 1}'
+    ]}
     scheduler_kwargs = {'None': ['{}']}
 
     # The lines from here to the end of the file should probably not be modified

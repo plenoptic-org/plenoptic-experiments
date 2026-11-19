@@ -4,7 +4,7 @@ _src_path: gh:plenoptic-org/hyperparameter-search-template
 animate: true
 animate_kwargs: '{"included_plots": ["synthesis_imshow", "synthesis_loss", "synthesis_histogram"],
     "synthesis_loss_kwargs": {"plot_penalties": True}}'
-base_out: /mnt/ceph/users/wbroderick/plenoptic_experiments/mei/run-6
+base_out: /mnt/ceph/users/wbroderick/plenoptic_experiments/mei/run-9
 cluster_prefix: PYTORCH_KERNEL_CACHE_PATH=~/.cache/torch/kernels TORCH_HOME=~/.cache/torch
     MPLCONFIGDIR=~/.cache/matplotlib PLENOPTIC_CACHE_DIR=~/.cache/plenoptic
 cpu_only: false
@@ -13,8 +13,12 @@ extra_deps:
 imshow_kwargs: '{}'
 initial_image: initial_images.py
 loss_function: loss.py
-optimizer: torch.optim.Adam
-optimizer_kwargs: '[{"lr": 0.1}, {"lr": 0.001}, {''lr'': 0.01}]'
+optimizer: torch.optim.LBFGS
+optimizer_kwargs: "['{\"max_iter\": 20, \"max_eval\": 20, \"history_size\": 30, \"\
+    line_search_fn\": \"strong_wolfe\", \"lr\": 0.1}',\n        '{\"max_iter\": 20,\
+    \ \"max_eval\": 20, \"history_size\": 30, \"line_search_fn\": \"strong_wolfe\"\
+    , \"lr\": 0.5}',\n        '{\"max_iter\": 20, \"max_eval\": 20, \"history_size\"\
+    : 30, \"line_search_fn\": \"strong_wolfe\", \"lr\": 1}',]"
 penalty_function: penalties.py
 penalty_lambda:
 - 0.1

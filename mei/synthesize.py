@@ -51,7 +51,7 @@ class MEI(torch.nn.Module):
             self.model = po.models.LuminanceGainControl(31, pad_mode=pad_mode, pretrained=True, cache_filt=True)
         elif model == "LGC-big":
             orig_model = po.models.LuminanceGainControl(31, pretrained=True)
-            self.model = po.models.LuminanceGainControl(31, pad_mode=pad_mode, cache_filt=True)
+            self.model = po.models.LuminanceGainControl(61, pad_mode=pad_mode, cache_filt=True)
             state_dict = orig_model.state_dict()
             state_dict["center_surround.center_std"] *= 2
             state_dict["center_surround.surround_std"] *= 2
@@ -65,7 +65,7 @@ class MEI(torch.nn.Module):
             self.model.load_state_dict(state_dict)
         elif model == "LGC-bigish":
             orig_model = po.models.LuminanceGainControl(31, pretrained=True)
-            self.model = po.models.LuminanceGainControl(31, pad_mode=pad_mode, cache_filt=True)
+            self.model = po.models.LuminanceGainControl(61, pad_mode=pad_mode, cache_filt=True)
             state_dict = orig_model.state_dict()
             state_dict["center_surround.center_std"] *= 1.5
             state_dict["center_surround.surround_std"] *= 1.5
@@ -125,23 +125,23 @@ def mei_LGC_circular_max():
 def mei_LGC_constant_max():
     return MEI("constant", "max", "LGC")
 
-def mei_LGCbig_circular_max():
-    return MEI("circular", "max", "LGC-big")
+# def mei_LGCbig_circular_max():
+#     return MEI("circular", "max", "LGC-big")
 
-def mei_LGCbig_constant_max():
-    return MEI("constant", "max", "LGC-big")
+# def mei_LGCbig_constant_max():
+#     return MEI("constant", "max", "LGC-big")
 
-def mei_LGCbigish_circular_max():
-    return MEI("circular", "max", "LGC-bigish")
+# def mei_LGCbigish_circular_max():
+#     return MEI("circular", "max", "LGC-bigish")
 
-def mei_LGCbigish_constant_max():
-    return MEI("constant", "max", "LGC-bigish")
+# def mei_LGCbigish_constant_max():
+#     return MEI("constant", "max", "LGC-bigish")
 
-def mei_LGCsmallish_circular_max():
-    return MEI("circular", "max", "LGC-smallish")
+# def mei_LGCsmallish_circular_max():
+#     return MEI("circular", "max", "LGC-smallish")
 
-def mei_LGCsmallish_constant_max():
-    return MEI("constant", "max", "LGC-smallish")
+# def mei_LGCsmallish_constant_max():
+#     return MEI("constant", "max", "LGC-smallish")
 
 def mei_LGCsmall_circular_max():
     return MEI("circular", "max", "LGC-small")
@@ -179,11 +179,11 @@ def status_plot(synth):
     return fig
 @app.default
 def main(
-    loss_function: Literal["mei_LGC_circular_max", "mei_LGC_constant_max", "mei_LGCbig_circular_max", "mei_LGCbig_constant_max", "mei_LGCbigish_circular_max", "mei_LGCbigish_constant_max", "mei_LGCsmallish_circular_max", "mei_LGCsmallish_constant_max", "mei_LGCsmall_circular_max", "mei_LGCsmall_constant_max", ],
+    loss_function: Literal["mei_LGC_circular_max", "mei_LGC_constant_max", "mei_LGCsmall_circular_max", "mei_LGCsmall_constant_max", ],
     penalty_function: Literal["just_range", ],
     penalty_lambda: float,
     initial_image: Literal["rand", "randn_ctr", ] | Path,
-    optimizer: Literal["Adam", ],
+    optimizer: Literal["LBFGS", ],
     optimizer_kwargs: Annotated[str, Parameter(converter=eval_ast)],
     scheduler: Literal["None", ] = "None",
     scheduler_kwargs: Annotated[str, Parameter(converter=eval_ast)] = {},
@@ -217,18 +217,6 @@ def main(
         loss_function = mei_LGC_circular_max()
     elif loss_function == "mei_LGC_constant_max":
         loss_function = mei_LGC_constant_max()
-    elif loss_function == "mei_LGCbig_circular_max":
-        loss_function = mei_LGCbig_circular_max()
-    elif loss_function == "mei_LGCbig_constant_max":
-        loss_function = mei_LGCbig_constant_max()
-    elif loss_function == "mei_LGCbigish_circular_max":
-        loss_function = mei_LGCbigish_circular_max()
-    elif loss_function == "mei_LGCbigish_constant_max":
-        loss_function = mei_LGCbigish_constant_max()
-    elif loss_function == "mei_LGCsmallish_circular_max":
-        loss_function = mei_LGCsmallish_circular_max()
-    elif loss_function == "mei_LGCsmallish_constant_max":
-        loss_function = mei_LGCsmallish_constant_max()
     elif loss_function == "mei_LGCsmall_circular_max":
         loss_function = mei_LGCsmall_circular_max()
     elif loss_function == "mei_LGCsmall_constant_max":
@@ -244,8 +232,8 @@ def main(
     else:
         initial_image = load_image(initial_image)
     
-    if optimizer == "Adam":
-        optimizer = torch.optim.Adam
+    if optimizer == "LBFGS":
+        optimizer = torch.optim.LBFGS
     
     if scheduler == "None":
         scheduler = None

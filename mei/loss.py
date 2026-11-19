@@ -9,7 +9,7 @@ class MEI(torch.nn.Module):
             self.model = po.models.LuminanceGainControl(31, pad_mode=pad_mode, pretrained=True, cache_filt=True)
         elif model == "LGC-big":
             orig_model = po.models.LuminanceGainControl(31, pretrained=True)
-            self.model = po.models.LuminanceGainControl(31, pad_mode=pad_mode, cache_filt=True)
+            self.model = po.models.LuminanceGainControl(61, pad_mode=pad_mode, cache_filt=True)
             state_dict = orig_model.state_dict()
             state_dict["center_surround.center_std"] *= 2
             state_dict["center_surround.surround_std"] *= 2
@@ -23,7 +23,7 @@ class MEI(torch.nn.Module):
             self.model.load_state_dict(state_dict)
         elif model == "LGC-bigish":
             orig_model = po.models.LuminanceGainControl(31, pretrained=True)
-            self.model = po.models.LuminanceGainControl(31, pad_mode=pad_mode, cache_filt=True)
+            self.model = po.models.LuminanceGainControl(61, pad_mode=pad_mode, cache_filt=True)
             state_dict = orig_model.state_dict()
             state_dict["center_surround.center_std"] *= 1.5
             state_dict["center_surround.surround_std"] *= 1.5
@@ -83,23 +83,23 @@ def mei_LGC_circular_max():
 def mei_LGC_constant_max():
     return MEI("constant", "max", "LGC")
 
-def mei_LGCbig_circular_max():
-    return MEI("circular", "max", "LGC-big")
+# def mei_LGCbig_circular_max():
+#     return MEI("circular", "max", "LGC-big")
 
-def mei_LGCbig_constant_max():
-    return MEI("constant", "max", "LGC-big")
+# def mei_LGCbig_constant_max():
+#     return MEI("constant", "max", "LGC-big")
 
-def mei_LGCbigish_circular_max():
-    return MEI("circular", "max", "LGC-bigish")
+# def mei_LGCbigish_circular_max():
+#     return MEI("circular", "max", "LGC-bigish")
 
-def mei_LGCbigish_constant_max():
-    return MEI("constant", "max", "LGC-bigish")
+# def mei_LGCbigish_constant_max():
+#     return MEI("constant", "max", "LGC-bigish")
 
-def mei_LGCsmallish_circular_max():
-    return MEI("circular", "max", "LGC-smallish")
+# def mei_LGCsmallish_circular_max():
+#     return MEI("circular", "max", "LGC-smallish")
 
-def mei_LGCsmallish_constant_max():
-    return MEI("constant", "max", "LGC-smallish")
+# def mei_LGCsmallish_constant_max():
+#     return MEI("constant", "max", "LGC-smallish")
 
 def mei_LGCsmall_circular_max():
     return MEI("circular", "max", "LGC-small")

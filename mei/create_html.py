@@ -60,7 +60,7 @@ def main(
     interactive: bool = False,
     separate_plots: Annotated[list[str] | None, Parameter(consume_multiple=True)] = None,
     img_size: int = 250,
-    input_paths: Annotated[list[Path], Parameter(consume_multiple=True)] = [Path("/mnt/ceph/users/wbroderick/plenoptic_experiments/mei/run-6")],
+    input_paths: Annotated[list[Path], Parameter(consume_multiple=True)] = [Path("/mnt/ceph/users/wbroderick/plenoptic_experiments/mei/run-9")],
     output_path: Path = Path("genericsynthesis_results.html")
 ):
     """Create interactive altair plot.
