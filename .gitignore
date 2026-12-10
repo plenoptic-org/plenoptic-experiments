@@ -74,3 +74,6 @@ disbatch_out/
 slurm*
 
 hyperparam*.sh
+hyperparam*.txt
+*log
+*out
