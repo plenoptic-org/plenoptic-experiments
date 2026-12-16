@@ -1,5 +1,7 @@
 # Validation of the Portilla-Simoncelli color model
 
+(This directory contains Daniel's check of this, see `billy_color_ps` for Billy's)
+
 In PR #482 we are adding the color version of the Portilla-Simoncelli texture model.
 
 The new implementation needs validating. Specifically, we want to verify that
